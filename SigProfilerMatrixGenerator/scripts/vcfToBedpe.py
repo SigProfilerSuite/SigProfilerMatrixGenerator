@@ -30,7 +30,7 @@ def _infer_bnd_strands(alt):
 def _classify_sv(svtype, chrom1, chrom2, strand1=".", strand2="."):
     mapping = {
         "DEL": "deletion",
-        "INS": "insertion",
+        "INS": "unknown",  # SV32 has no insertion channel
         "DUP": "tandem-duplication",
         "CPX": "unknown",
         "INV": "inversion",

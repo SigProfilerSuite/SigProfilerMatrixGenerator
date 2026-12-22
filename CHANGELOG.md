@@ -6,6 +6,14 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ## [Unreleased]
 
+### Fixed
+- `sv_matrix_generator` no longer stops with `KeyError: 'insertion'` when a VCF contains an
+  `SVTYPE=INS` record spanning 1 kb or more. SV32 has no insertion channel, so insertions are
+  now written to `<sample>.unclassified.bedpe` with the other unclassified events.
+  They also no longer take part in the clustering step. **SV32 counts can move between
+  clustered and non-clustered channels** for VCFs with insertions of any size, including VCFs
+  that ran without an error before.
+
 ## [1.6.0] - 2026-11-11
 
 ### Added
